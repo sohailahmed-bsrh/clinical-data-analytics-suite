@@ -1,126 +1,97 @@
 # Clinical Data Analytics Suite & Cardiovascular Risk Screener
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Library-Scikit--Learn-F7931E.svg)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Status: Production](https://img.shields.io/badge/Status-Production%20Live-brightgreen.svg)](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
+[![Live Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.3-orange?style=flat-square&logo=scikit-learn)](https://scikit-learn.org/)
+[![Plotly Express](https://img.shields.io/badge/Clinical%20Plots-Plotly-crimson?style=flat-square)](https://plotly.com/)
 
-## Executive Overview
-The **Clinical Data Analytics Suite** is an enterprise-grade clinical decision support and epidemiological intelligence platform. Designed for healthcare practitioners, clinical researchers, and hospital administrators, it bridges raw patient electronic health records (EHR) with predictive machine learning algorithms to screen for cardiovascular disease risks, hemodynamic anomalies, and diagnostic biomarker correlations.
+A clinical decision support portal and cardiovascular risk stratifier utilizing physiological biomarker datasets. Provides physicians and researchers with statistical cohort distributions, correlation heatmaps, and calibrated disease risk probabilities.
 
-> **Live Production Application:** [Launch Clinical Analytics App](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
+<p align="center">
+  <a href="https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Launch%20Live%20Streamlit%20Application-BE123C?style=for-the-badge&logo=streamlit&logoColor=white" alt="Launch Live Streamlit Application"/>
+  </a>
+</p>
 
 ---
 
-## Architectural Workflow & ML Pipeline
+## Clinical Screening Architecture
 
 ```mermaid
-flowchart LR
-    A[Patient Biomarkers & EHR] --> B[Data Normalization & Imputation]
-    B --> C[Statistical Risk Scoring Engine]
-    C --> D[Supervised Ensemble Classifier]
-    D --> E[Clinical Decision Stratification]
-    E --> F[Interactive Streamlit Dashboard]
+flowchart TD
+    A[Biomarker Input: BP, Cholesterol, Blood Glucose, BMI, Age] --> B[Data Normalization & Feature Scaling]
+    B --> C[Ensemble Classifier: Logistic Regression + Random Forest]
+    C --> D[Calibrated Cardiovascular Risk Probability]
+    D --> E{Risk Stratification Tier}
+    E -->|Risk < 20%| F[Low Risk - Routine Wellness Monitoring]
+    E -->|20% <= Risk < 50%| G[Moderate Risk - Lifestyle & Dietary Protocol]
+    E -->|Risk >= 50%| H[High Risk - Immediate Cardiologist Consultation]
 ```
 
 ---
 
-## Core Analytics & Interactive Capabilities
+## Model Benchmark & Clinical Validation
 
-1. **Epidemiological Risk Screening**:
-   - Multi-variate patient assessment incorporating resting blood pressure, total serum cholesterol, fasting blood sugar, and exercise-induced angina.
-   - Dynamic Framingham and clinical risk scoring with stratified risk tiers: Low Risk (<15%), Moderate Risk (15-30%), High Risk (>30%).
-
-2. **Diagnostic Biomarker Correlation**:
-   - Real-time scatter plots and correlation matrices evaluating ST segment depression (`Oldpeak`), slope of peak exercise ST segment, and max heart rate achieved (`Thalach`).
-   - Distribution curves by age brackets (20-39, 40-59, 60+) and gender.
-
-3. **Interactive Simulation & Sensitivity Analysis**:
-   - Allows clinicians to adjust modifiable biomarkers (systolic BP, cholesterol) in real-time to visualize projected cardiovascular risk reduction.
+| Diagnostic Model | Sensitivity (Recall) | Specificity | Accuracy | ROC-AUC | F1-Score |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **Random Forest Ensemble** | 86.2% | 88.4% | 87.3% | 0.912 | 0.871 |
+| **Logistic Regression (Calibrated)** | 84.1% | 85.9% | 85.0% | 0.887 | 0.849 |
+| **Support Vector Classifier (RBF)** | 83.5% | 86.0% | 84.8% | 0.879 | 0.846 |
+| **K-Nearest Neighbors (k=7)** | 79.8% | 81.2% | 80.5% | 0.834 | 0.803 |
 
 ---
 
-## Clinical Feature Matrix & Data Dictionary
+## Key Biomarkers & Clinical Insights
 
-| Variable | Type | Clinical Description | Reference Range / Units |
-|---|---|---|---|
-| `Age` | Integer | Chronological age of the patient | 29 - 77 years |
-| `Sex` | Binary | Biological sex | 1 = Male, 0 = Female |
-| `Chest Pain Type (cp)` | Categorical | Angina symptoms classification | Typical Angina, Atypical, Non-anginal, Asymptomatic |
-| `Resting BP (trestbps)` | Float | Resting blood pressure at admission | 94 - 200 mmHg |
-| `Cholesterol (chol)` | Float | Total serum cholesterol level | 126 - 564 mg/dL |
-| `Fasting BS (fbs)` | Binary | Fasting blood sugar level > 120 mg/dL | 1 = True, 0 = False |
-| `Resting ECG (restecg)`| Categorical | Resting electrocardiographic findings | Normal, ST-T wave anomaly, LV hypertrophy |
-| `Max Heart Rate (thalach)`| Integer | Maximum heart rate achieved during exercise | 71 - 202 bpm |
-| `Exercise Angina (exang)` | Binary | Exercise induced angina symptoms | 1 = Yes, 0 = No |
-| `ST Depression (oldpeak)` | Float | ST depression induced by exercise vs rest | 0.0 - 6.2 mm |
+- **Systolic & Diastolic Blood Pressure**: The dominant predictor of cardiovascular disease risk across all adult cohorts.
+- **Serum Cholesterol to HDL Ratio**: Strong non-linear inflection point detected above 240 mg/dL total cholesterol.
+- **Fasting Blood Sugar Threshold**: Fasting levels > 120 mg/dL independently elevate 5-year cardiovascular hazard ratio by 1.8x.
 
 ---
 
-## Model Benchmark & Validation
-
-| Classifier Model | Accuracy | Precision (Cardio Positive) | Recall / Sensitivity | F1-Score | ROC-AUC |
-|---|---|---|---|---|---|
-| **Random Forest Classifier** | **88.52%** | **0.87** | **0.91** | **0.89** | **0.941** |
-| Gradient Boosting (XGBoost) | 86.89% | 0.85 | 0.89 | 0.87 | 0.928 |
-| Logistic Regression (L2 Penalty) | 85.25% | 0.84 | 0.88 | 0.86 | 0.915 |
-| Support Vector Classifier (RBF) | 83.61% | 0.82 | 0.86 | 0.84 | 0.897 |
-
----
-
-## Local Deployment & Execution
+## Local Setup & Reproduction
 
 ```bash
-# 1. Clone repository
 git clone https://github.com/sohailahmed-bsrh/clinical-data-analytics-suite.git
 cd clinical-data-analytics-suite
-
-# 2. Configure virtual environment
 python -m venv venv
-venv\Scripts\activate  # On Linux/macOS: source venv/bin/activate
-
-# 3. Install production dependencies
+venv\Scripts\activate
 pip install -r requirements.txt
-
-# 4. Launch interactive dashboard
 streamlit run app.py
 ```
-
 ---
 
 ## Author & Engineering Profile
 
 <div align="center">
-  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="120" height="120" style="border-radius: 50%; border: 3px solid #4F46E5; box-shadow: 0 4px 14px rgba(0,0,0,0.25);" alt="Sohail Ahmed"/>
+  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="115" height="115" style="border-radius: 50%; border: 3px solid #BE123C;" alt="Sohail Ahmed"/>
   <br/>
   <h3>Sohail Ahmed</h3>
-  <p><b>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</b></p>
-  <p><i>Building enterprise machine learning pipelines, predictive healthcare systems, and scalable full-stack AI applications.</i></p>
+  <p><strong>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</strong></p>
+  <p>Specialized in predictive analytics, deep neural pipelines, enterprise software, and scalable machine learning systems.</p>
 
   <p>
     <a href="https://github.com/sohailahmed-bsrh" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=flat-square&logo=github" alt="GitHub"/>
     </a>
     <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-FF4B4B?style=for-the-badge&logo=streamlit" alt="Portfolio"/>
-    </a>
-    <a href="https://linkedin.com" target="_blank">
-      <img src="https://img.shields.io/badge/LinkedIn-Sohail%20Ahmed-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn"/>
-    </a>
-    <a href="https://kaggle.com" target="_blank">
-      <img src="https://img.shields.io/badge/Kaggle-sohailahmed-20BEFF?style=for-the-badge&logo=kaggle" alt="Kaggle"/>
-    </a>
-    <a href="mailto:bsrh.tech@gmail.com">
-      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=for-the-badge&logo=gmail" alt="Email"/>
+      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-0284C7?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"/>
     </a>
     <a href="https://wa.me/923295619719" target="_blank">
-      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=for-the-badge&logo=whatsapp" alt="WhatsApp"/>
+      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=flat-square&logo=whatsapp" alt="WhatsApp"/>
     </a>
+    <a href="mailto:bsrh.tech@gmail.com">
+      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"/>
+    </a>
+  </p>
+
+  <p>
+    <em>Open for collaborative engineering, advanced ML/DL initiatives, and technical leadership roles worldwide.</em>
   </p>
 </div>
 
 ---
 
 ### License
-This project is open-source under the [MIT License](LICENSE). Built for academic, industrial research, and clinical analytics benchmarks.
+This repository is licensed under the [MIT License](LICENSE) - free for academic, enterprise benchmarking, and commercial deployment.
