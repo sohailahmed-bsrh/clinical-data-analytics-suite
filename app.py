@@ -13,7 +13,7 @@ from sklearn.metrics import classification_report, roc_auc_score, confusion_matr
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Clinical Data Analytics Suite & Cardiovascular Risk Predictor | Sohail Ahmed",
-    page_icon="🫀",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -77,7 +77,7 @@ df_raw = load_data()
 # Sidebar Navigation & Filters
 # ---------------------------------------------------------
 st.sidebar.image("https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=80", use_container_width=True)
-st.sidebar.title("🫀 Clinical Analytics Suite")
+st.sidebar.title("Clinical Analytics Suite")
 st.sidebar.markdown("**Portfolio Project by Sohail Ahmed**")
 st.sidebar.markdown("---")
 
@@ -172,11 +172,11 @@ model, model_features, model_auc, model_cm, feature_importance_df = train_cardio
 # Tabs Structure
 # ---------------------------------------------------------
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📊 Diagnostic Epidemiological Dashboard",
-    "🔬 Biomarkers & Hemodynamics",
-    "🩺 Live Cardiovascular Risk Screener",
-    "📈 Model Diagnostics & ROC",
-    "📖 Methodology & Documentation"
+    "Diagnostic Epidemiological Dashboard",
+    "Biomarkers & Hemodynamics",
+    "Cardiovascular Risk Screener",
+    "Model Diagnostics & ROC",
+    "Methodology & Documentation"
 ])
 
 # ---------------------------------------------------------
@@ -298,7 +298,7 @@ with tab3:
 
         with c_r2:
             if risk_prob > 0.50:
-                st.error(f"🚨 **ELEVATED CARDIOVASCULAR RISK DETECTED ({risk_prob*100:.1f}%)**")
+                st.error(f"**High Cardiovascular Risk Detected ({risk_prob*100:.1f}%)**")
                 st.markdown("""
                 **Key Contributing Clinical Indicators:**
                 - Marked exercise-induced ST depression (`oldpeak`).
@@ -306,14 +306,14 @@ with tab3:
                 - Suboptimal peak heart rate reserve during stress testing.
 
                 **Recommended Clinical Protocol:**
-                - 🏥 Refer for immediate Cardiology specialist review and formal Coronary Angiography.
-                - 💊 Initiate aggressive lipid-lowering and anti-hypertensive therapy per clinical guidelines.
+                - Refer for immediate Cardiology specialist review and formal Coronary Angiography.
+                - Initiate aggressive lipid-lowering and anti-hypertensive therapy per clinical guidelines.
                 """)
             elif risk_prob > 0.25:
-                st.warning(f"⚠️ **BORDERLINE CARDIOVASCULAR RISK ({risk_prob*100:.1f}%)**")
+                st.warning(f"**Borderline Cardiovascular Risk ({risk_prob*100:.1f}%)**")
                 st.markdown("Recommend ambulatory 24-hr blood pressure monitoring and repeat stress echocardiogram in 6 months.")
             else:
-                st.success(f"✅ **NORMAL HEMODYNAMIC PROFILE ({risk_prob*100:.1f}%)**")
+                st.success(f"**Normal Hemodynamic Profile ({risk_prob*100:.1f}%)**")
                 st.markdown("Patient indicators remain within expected parameters. Continue routine annual preventative screening.")
 
 # ---------------------------------------------------------

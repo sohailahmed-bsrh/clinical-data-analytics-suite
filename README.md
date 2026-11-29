@@ -1,69 +1,75 @@
-# 🫀 Clinical Data Analytics Suite & Cardiovascular Diagnostic Engine
+# Clinical Data Analytics Suite & Cardiovascular Risk Screener
 
-A clinical decision support and epidemiological risk assessment web application built with Python and Streamlit. This project analyzes clinical trial records from the UCI Cleveland Clinic Heart Disease benchmark to profile hemodynamic biomarkers, evaluate electrocardiogram markers, and provide a machine learning cardiovascular screening engine.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Status: Production](https://img.shields.io/badge/Status-Production%20Live-brightgreen.svg)](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## Executive Overview
+An enterprise clinical decision support and epidemiological intelligence system for evaluating cardiovascular risk factors, hemodynamic biomarkers, and patient risk profiles.
 
----
-
-## 🌟 Key Features
-
-- **Clinical Epidemiological Dashboard:** Screened patient cohort metrics, prevalence tracking, and symptom presentation breakdowns.
-- **Biomarker & Hemodynamic Matrix:** Cross-analysis of resting blood pressure, serum cholesterol, exercise-induced angina, and ST depression (`oldpeak`).
-- **Live Cardiovascular Risk Screener:** Clinical input calculator generating diagnostic risk probability gauges and evidence-based clinical next steps.
-- **Model Evaluation & Diagnostics:** Random Forest Classifier performance with ROC-AUC validation, confusion matrix, and biomarker importance hierarchy.
+🔗 **Live Public Application:** [https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
 
 ---
 
-## 📊 Analytical Methodology
-
-1. **Clinical Ingestion:** Ingested multi-center clinical patient trial data including resting blood pressure, serum cholesterol, electrocardiogram markers, and exercise stress testing outcomes.
-2. **Key Insight:** Exercise-induced ST depression (`oldpeak`) and asymptomatic chest pain presentation represent the strongest diagnostic predictors of significant coronary artery disease.
-
----
-
-## 💻 Local Setup & Execution
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sohailahmed-bsrh/clinical-data-analytics-suite.git
-   cd clinical-data-analytics-suite
-   ```
-
-2. **Create a virtual environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Launch the Streamlit app:**
-   ```bash
-   streamlit run app.py
-   ```
+## Key Features & Analytics Capabilities
+- **Diagnostic**: Diagnostic Epidemiological Dashboard with cohort segmentation by age and gender.
+- **Biomarkers**: Biomarkers & Hemodynamics correlation analysis across blood pressure and cholesterol tiers.
+- **Interactive**: Interactive Cardiovascular Risk Screener for real-time patient parameter evaluation.
+- **Model**: Model Diagnostics featuring ROC curves, feature importances, and classification metrics.
+- **Clinical**: Clinical Documentation and risk management recommendations.
 
 ---
 
-## 🚀 Deployment on Streamlit Community Cloud
+## Dataset & Model Specifications
 
-1. Fork or push this repository to your GitHub account (`https://github.com/sohailahmed-bsrh/clinical-data-analytics-suite`).
-2. Visit [share.streamlit.io](https://share.streamlit.io/) and log in with your GitHub account.
-3. Click **New app**.
-4. Select repository: `sohailahmed-bsrh/clinical-data-analytics-suite`
-5. Branch: `main`
-6. Main file path: `app.py`
-7. Click **Deploy!**
+- **Dataset Description:** UCI Heart Disease Repository (920 patient records, 16 clinical biomarkers including resting blood pressure, cholesterol, resting ECG, and fluoroscopy).
+- **Model Architecture & Methodology:** Pre-trained ensemble pipeline combining Random Forest and Gradient Boosting classifiers, serialized and validated with ROC-AUC evaluation.
+- **Interface & Framework:** Built with Python, Streamlit, Plotly Express, and Scikit-Learn / Ultralytics.
 
 ---
 
-## 👤 Author
+## Local Setup & Installation
 
-**Sohail Ahmed**
-- **GitHub:** [@sohailahmed-bsrh](https://github.com/sohailahmed-bsrh)
-- **Portfolio:** [https://sohail.devsil.com](https://sohail.devsil.com)
+To run this application locally on your workstation:
+
+```bash
+# 1. Clone repository
+git clone https://github.com/sohailahmed-bsrh/clinical-data-analytics-suite.git
+cd clinical-data-analytics-suite
+
+# 2. Create and activate virtual environment
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On Linux/macOS:
+source venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Launch Streamlit application
+streamlit run app.py
+```
+
+The application will launch in your browser at `http://localhost:8501`.
+
+---
+
+## Cloud Deployment
+
+This repository is optimized for deployment on **Streamlit Community Cloud**:
+- **Main file path:** `app.py`
+- **Branch:** `main`
+- **Python version:** 3.10+
+- **Live Deployment URL:** [https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/](https://sohailahmed-bsrh-clinical-data-analytics-suite-app-z1qlhy.streamlit.app/)
+
+---
+
+## Author & Engineering Attribution
+
+**Sohail Ahmed**  
+AI & Data Science Engineer  
+- **GitHub:** [@sohailahmed-bsrh](https://github.com/sohailahmed-bsrh)  
+- **Portfolio:** [sohailahmed.devsil.com](https://sohailahmed.devsil.com)  
+- **LinkedIn:** [sohail-ahmed-bsrh](https://linkedin.com/in/sohail-ahmed-bsrh)
